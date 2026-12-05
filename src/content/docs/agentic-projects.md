@@ -7,80 +7,41 @@ A **coding agent** is the first layer of harness around a model. It runs the mod
 
 An **agentic project** is the next layer of harness. It is sufficiently self-descriptive, self-verifying, operable, and connected so that an agent can perform meaningful engineering tasks without continuous human guidance. This lets teams move from **interactive development**, where people guide agents, to **unattended runs**, where agents work on their own.
 
-Each property rests on one pillar of the project:
-
 | Pillar    | Property         | Goal                                                                   |
 | --------- | ---------------- | ---------------------------------------------------------------------- |
 | Context   | Self-descriptive | Make project knowledge accessible and understandable to agents.        |
 | Feedback  | Self-verifying   | Provide objective feedback about agent actions and results.            |
-| Workflows | Operable         | Convert recurring engineering activities into reusable processes.      |
+| Lifecycle | Operable         | Convert recurring engineering activities into reusable processes.      |
 | Ecosystem | Connected        | Give agents access to the engineering ecosystem beyond the repository. |
 
-Each pillar is built from means, from simple to advanced.
+Each pillar is built from **means**, such as instruction files, tests, or skills, which the sections below describe.
 
 For interactive development, coding agents are usually sold by **subscription**, for a flat fee per developer. Token-based billing is also possible, but a subscription usually costs significantly less, keeps spending predictable, and leaves room to experiment.
 
-## Approaches
+## Context
 
-Two approaches prepare projects for unattended runs.
+An agent knows about the project only what it can read. Knowledge outside its reach does not exist for it. Context is maintained as code: it goes through review and is updated in the same change that makes it stale. Stale context is worse than none, because agents continue to follow it.
 
-### Project over agent
+1. **Instruction files** describe the purpose, structure, and conventions of the project, such as an `AGENTS.md` at the root of the repository, with nested files for parts that need more detail. The agent loads them automatically, so they stay short and point to the rest.
+2. **Reference documents** capture decisions and specifications, and the agent reads them only when a task needs them. **Architecture decision records (ADRs)** keep important decisions and their reasons, and **spec-driven development (SDD)** keeps change specifications, which explain the intent of each change.
 
-Most means can be set up either in an agent or in the project. Personal instructions, installed skills, agent hooks, and personal MCP servers differ between developers and agents, so the same task gives different results. Keep all means in the project:
+## Feedback
 
-- **Context** goes into files in the repository, not into agent memory or personal instructions.
-- **Feedback** runs in project scripts and git hooks, which work for any agent and any person.
-- **Workflows** are commands and skills in the repository, versioned and reviewed like code.
-- **Ecosystem** integrations are configured in the project, with credentials kept outside it.
+The judgment of an agent about its own work is not enough. Objective feedback comes from tools that decide whether a change is correct, so that the agent can find and fix its mistakes before it hands off results to people or other agents. These tools run locally, through build scripts and git hooks, and in DevSecOps pipelines, so that people and agents work under the same controls.
 
-This keeps the project self-sufficient: whoever clones it, person or agent, gets everything needed to work on it. With all four pillars in place, the project is ready for unattended runs, which start a fresh agent in a clean environment where only the repository comes along.
+1. **Sensors**, such as linters, analyzers, and detectors, inspect the code without running it: they enforce conventions and decisions, and find risky patterns and security issues.
+2. **Tests** run the project and check that a change does not break what worked before, above all its contracts. The agent updates functional tests along with the code, but contract tests are part of the harness, so changing them needs human oversight.
 
-### Shared templates
+## Lifecycle
 
-In DevSecOps software factories, new repositories usually start from a shared template rather than from an empty one, and organizations typically keep several templates for different languages or purposes. An agentic template extends such a template, so that a project is agentic from its first commit:
+Recurring engineering activities, such as implementing a ticket, fixing a failing build, or updating dependencies, follow the same steps every time. Written down once as **workflows**, they give consistent results for every developer and every agent, and together they make up the development lifecycle of the project.
 
-- **Context**: instruction files that describe the recommended project structure.
-- **Feedback**: a minimal set of checks.
-- **Workflows**: a minimal development lifecycle, from ticket to pull request.
-- **Ecosystem**: the integrations that these workflows need.
+1. **Commands** are simple workflows that complete a specific, bounded task, such as creating a pull request.
+2. **Skills** are complex workflows that complete tasks requiring a specific procedure and knowledge, with a clear **definition of done (DoD)** that the agent can check.
 
-The template also sets the baseline for existing projects: it shows the minimum that every agentic project has.
+## Ecosystem
 
-## Pillars
-
-### Context
-
-An agent knows about the project only what it can read. Knowledge outside its reach does not exist for it.
-
-1. **Instruction files** describe the purpose, structure, and conventions of the project, such as an `AGENTS.md` at the root of the repository, with nested files for parts that need more detail.
-2. **Decision records** capture individual decisions and their reasons, so that the agent follows them instead of making them again. **Architecture decision records (ADRs)** are a well-known format for them.
-3. **Project specification** describes what the project should be as a whole, so that the agent sees the goal and not only the track of decisions that led here. With **spec-driven development (SDD)**, each change has its own specification, and the project specification is maintained across these changes.
-
-Context is maintained as code: it goes through review and is updated in the same change that makes it stale. Stale context is worse than none, because agents continue to follow it.
-
-### Feedback
-
-The judgment of an agent about its own work is not enough. Objective feedback comes from tools that decide whether a change is correct, so that the agent can find and fix its mistakes before it hands off results to people or other agents.
-
-1. **Build scripts and git hooks** compile and test the project, and run checks automatically at the right moments, such as before a commit.
-2. **Linters and analyzers** enforce conventions and decisions, and detect bugs, security issues, and risky patterns.
-
-Feedback works best when it is fast and its messages say what to fix. The same checks run locally and in the DevSecOps pipeline, so that people and agents work under the same controls.
-
-### Workflows
-
-Recurring engineering activities, such as implementing a ticket, fixing a failing build, or updating dependencies, follow the same steps every time. Written down once, they give consistent results for every developer and every agent.
-
-1. **Commands** are saved prompts that a person runs by name for a specific task, such as merging a pull request.
-2. **Skills** are packaged instructions, with scripts and references where needed, that the agent loads when a task requires them, by itself or on request.
-
-Every workflow states its **definition of done (DoD)** in terms that the agent can check: feedback passes, context is updated where the change requires it, and the result has the expected form, such as a pull request with a description. Without a DoD, the agent stops when it decides that it is done.
-
-### Ecosystem
-
-Engineering work does not end at the source code. Tickets hold requirements, and pull requests hold reviews.
+Engineering work does not end at the source code: it is also tracked and reviewed in surrounding systems. An agent accesses these systems through CLIs or MCP servers, on behalf of the engineer who uses it. Even so, access follows least privilege, which makes the later move to pipelines easier.
 
 1. **Code hosting** gives access to pull requests, review comments, and pipeline results.
 2. **Issue tracking** gives access to tickets and requirements, and lets the agent update status and report progress.
-
-An agent accesses these systems through CLIs or MCP servers, on behalf of the engineer who uses it. Even so, access follows least privilege, which makes the later move to pipelines easier.

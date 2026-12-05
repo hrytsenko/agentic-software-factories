@@ -14,7 +14,7 @@ export default defineConfig({
 			description: 'A lean guide for managers and staff engineers to adopting agentic software factories.',
 			social: [{ icon: 'github', label: 'GitHub', href: repo }],
 			customCss: ['./src/styles/custom.css'],
-			sidebar: ['agentic-projects', 'agentic-pipelines'],
+			sidebar: ['agentic-projects', 'agentic-pipelines', 'agentic-tasks', 'agentic-practices'],
 		}),
 	],
 });

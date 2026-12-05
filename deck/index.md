@@ -12,7 +12,7 @@ paginate: true
 **Agentic software factories** build on DevSecOps software factories, so that people and agents work together under the same controls. They shift further left, to developers, and start from the project itself.
 
 1. **Agentic projects** are software projects that are sufficiently self-descriptive, self-verifying, operable, and connected so that an agent can perform meaningful engineering tasks without continuous human guidance.
-2. **Agentic pipelines** are DevSecOps pipelines that execute agentic project workflows reliably, repeatedly, and safely without continuous human involvement.
+2. **Agentic pipelines** are DevSecOps pipelines that are sufficiently governed, isolated, brokered, and durable so that they execute agentic project workflows reliably, repeatedly, and safely, with human oversight.
 
 The adoption path is clear: projects first, then pipelines, which build on what the projects provide.
 
@@ -20,24 +20,43 @@ The adoption path is clear: projects first, then pipelines, which build on what 
 
 # Agentic projects
 
-Agentic projects let teams move from interactive development, where people guide agents, to unattended runs, where agents work on their own.
+A coding agent knows how to work with code in general, but not with a specific project. An **agentic project** is the next layer of harness: it lets teams move from interactive development, where people guide agents, to unattended runs, where agents work on their own.
 
-Two approaches prepare projects for this move:
-
-- **Project over agent**: keep all means in the project, putting the team's setup over personal preferences.
-- **Shared templates**: start new projects from agentic templates, so that they are agentic from the first commit, and use these templates as the baseline for existing projects.
-
----
-
-# Pillars
-
-Each property of an agentic project rests on one pillar:
-
-- **Context** (self-descriptive) makes project knowledge accessible and understandable to agents. Built from instruction files, decision records, and project specification.
-- **Feedback** (self-verifying) provides objective feedback about agent actions and results. Built from build scripts, git hooks, linters, and analyzers.
-- **Workflows** (operable) convert recurring engineering activities into reusable processes. Built from commands and skills.
-- **Ecosystem** (connected) gives agents access to the engineering ecosystem beyond the repository. Built from CLIs or MCP servers for code hosting and issue tracking.
+- **Context** makes project knowledge accessible and understandable to agents. Built from instruction files and reference documents.
+- **Feedback** provides objective feedback about agent actions and results. Built from sensors and tests.
+- **Lifecycle** converts recurring engineering activities into reusable processes. Built from commands and skills.
+- **Ecosystem** gives agents access to the engineering ecosystem beyond the repository. Built from CLIs or MCP servers for code hosting and issue tracking.
 
 ---
 
 # Agentic pipelines
+
+A coding agent and an agentic project make unattended runs possible, but someone still has to choose the agent and its environment, start each run, give it access, and keep its results. An **agentic pipeline** is the next layer of harness, which takes over this work.
+
+- **Governance** defines what runs and where. Built from agent and environment definitions, kept in registries.
+- **Runtime** runs each agent in its own sandbox. Built from execution sandboxes and isolated workspaces.
+- **Access** gives agents access to the outside world. Built from access gateways and credential vaults.
+- **State** keeps the history, progress, and lessons of runs beyond a single process. Built from trace, session, and memory stores.
+
+---
+
+# Agentic practices
+
+Agentic practices run through all levels and keep the factory consistent as it grows. They are not a step on the adoption path: they start with the first agentic project and continue as long as the factory runs.
+
+- **Project over agent**: keep instructions, skills, hooks, and other means in the project, not in personal agent setups.
+- **Human oversight**: from day one, identify changes with significant consequences and keep their approval with people through a `CODEOWNERS` file.
+- **Shared templates**: start new projects from agentic templates and use these templates as the baseline for existing projects.
+- **Agent evaluation**: run agents on reference tasks and read the traces of real tasks, to catch changes in agent behavior early.
+
+---
+
+# Agentic tasks
+
+A trigger starts an agentic task, a project workflow completes it, and its outcome ends at an existing DevSecOps control.
+
+1. **Review** comments on pull requests and gives a verdict, at first only as a check.
+2. **Investigation** reads logs and metrics, and reports the likely cause on the ticket.
+3. **Maintenance** completes pull requests from tools, such as dependency updates, without changing context, sensors, or tests.
+4. **Implementation** turns tickets into pull requests that add or change functionality.
+5. **Release** watches rollouts and rolls back on its own, while people approve each step forward.

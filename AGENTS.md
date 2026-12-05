@@ -6,7 +6,7 @@ A lean guide for managers and staff engineers to adopting agentic software facto
 
 ## Guide
 
-The guide is split into topics, one page for each. The home page gives the overview: how agentic software factories build on DevSecOps software factories, what each topic is, and the adoption path. The sidebar and the home page list the topics in adoption order.
+The guide is split into topics, one page for each. The home page gives the overview: how agentic software factories build on DevSecOps software factories, what each topic is, and the adoption path. The sidebar and the home page list the topics in adoption order, followed by practices, which run through all levels.
 
 ## Deck
 
