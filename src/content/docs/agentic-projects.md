@@ -16,8 +16,6 @@ An **agentic project** is the next layer of harness. It is sufficiently self-des
 
 Each pillar is built from **means**, such as instruction files, tests, or skills, which the sections below describe.
 
-For interactive development, coding agents are usually sold by **subscription**, for a flat fee per developer. Token-based billing is also possible, but a subscription usually costs significantly less, keeps spending predictable, and leaves room to experiment.
-
 ## Context
 
 An agent knows about the project only what it can read. Knowledge outside its reach does not exist for it. Context is maintained as code: it goes through review and is updated in the same change that makes it stale. Stale context is worse than none, because agents continue to follow it.

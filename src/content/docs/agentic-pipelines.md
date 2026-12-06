@@ -14,8 +14,6 @@ An **agentic pipeline** is the next layer of harness, which takes over this work
 | Access     | Brokered | Give agents access to the outside world only through gateways.           |
 | State      | Durable  | Keep the history, progress, and lessons of runs beyond a single process. |
 
-For pipelines, coding agents usually use **token-based billing**. A subscription belongs to a developer, while a pipeline runs under its own identity, and its costs grow with every run. Budgets per run and per workflow keep spending predictable.
-
 ## Governance
 
 In interactive development, a developer chooses the agent and the machine it runs on. In a pipeline, both are decided in advance and written down as definitions. These definitions go into registries as specifications, images, or executables, where they are reviewed, approved, and versioned before use.

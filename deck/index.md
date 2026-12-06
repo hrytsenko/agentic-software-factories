@@ -42,12 +42,11 @@ A coding agent and an agentic project make unattended runs possible, but someone
 
 # Agentic practices
 
-Agentic practices run through all levels and keep the factory consistent as it grows. They are not a step on the adoption path: they start with the first agentic project and continue as long as the factory runs.
+Agentic practices run through all levels and decide how knowledge and responsibility are shared. They are not a step on the adoption path: they start with the first agentic project and continue as long as the factory runs.
 
-- **Project over agent**: keep instructions, skills, hooks, and other means in the project, not in personal agent setups.
-- **Human oversight**: from day one, identify changes with significant consequences and keep their approval with people through a `CODEOWNERS` file.
-- **Shared templates**: start new projects from agentic templates and use these templates as the baseline for existing projects.
-- **Agent evaluation**: run agents on reference tasks and read the traces of real tasks, to catch changes in agent behavior early.
+- **Project over agent**: within a team, keep instructions, skills, hooks, and other means in the project, not in personal agent setups.
+- **Shared templates**: across the organization, start new projects from agentic templates and use these templates as the baseline for existing projects.
+- **Human oversight**: between people and agents, identify changes with significant consequences from day one and keep their approval with people through a `CODEOWNERS` file.
 
 ---
 
