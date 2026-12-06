@@ -40,6 +40,18 @@ A coding agent and an agentic project make unattended runs possible, but someone
 
 ---
 
+# Agentic tasks
+
+A trigger starts an agentic task, a project workflow completes it, and its outcome ends at an existing DevSecOps control.
+
+1. **Review** comments on pull requests and gives a verdict, at first only as a check.
+2. **Investigation** reads logs and metrics, and reports the likely cause on the ticket.
+3. **Maintenance** completes pull requests from tools, such as dependency updates, without changing context, sensors, or tests.
+4. **Implementation** turns tickets into pull requests that add or change functionality.
+5. **Release** watches rollouts and rolls back on its own, while people approve each step forward.
+
+---
+
 # Agentic practices
 
 Agentic practices run through all levels and decide how knowledge and responsibility are shared. They are not a step on the adoption path: they start with the first agentic project and continue as long as the factory runs.
@@ -50,12 +62,10 @@ Agentic practices run through all levels and decide how knowledge and responsibi
 
 ---
 
-# Agentic tasks
+# Takeaways
 
-A trigger starts an agentic task, a project workflow completes it, and its outcome ends at an existing DevSecOps control.
-
-1. **Review** comments on pull requests and gives a verdict, at first only as a check.
-2. **Investigation** reads logs and metrics, and reports the likely cause on the ticket.
-3. **Maintenance** completes pull requests from tools, such as dependency updates, without changing context, sensors, or tests.
-4. **Implementation** turns tickets into pull requests that add or change functionality.
-5. **Release** watches rollouts and rolls back on its own, while people approve each step forward.
+- **DevSecOps as a prerequisite**: agentic software factories build on DevSecOps software factories, so that people and agents work under the same controls.
+- **Projects, then pipelines**: start with agentic projects, then move to agentic pipelines, which execute the workflows that the projects provide.
+- **Mature tasks over time**: agents take on one kind of task at a time, from review to release, until they close the full cycle of software development.
+- **Common ground**: people and agents share the same means, in the project within a team and through shared templates across the organization.
+- **Human oversight**: people keep the approval of changes with significant consequences, however far agents mature.
