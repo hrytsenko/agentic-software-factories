@@ -45,10 +45,9 @@ A coding agent and an agentic project make unattended runs possible, but someone
 A trigger starts an agentic task, a project workflow completes it, and its outcome ends at an existing DevSecOps control.
 
 1. **Review** comments on pull requests and gives a verdict, at first only as a check.
-2. **Investigation** reads logs and metrics, and reports the likely cause on the ticket.
-3. **Maintenance** completes pull requests from tools, such as dependency updates, without changing context, sensors, or tests.
-4. **Implementation** turns tickets into pull requests that add or change functionality.
-5. **Release** watches rollouts and rolls back on its own, while people approve each step forward.
+2. **Investigation** finds the likely cause in logs and metrics, at first only reporting it on the ticket.
+3. **Implementation** turns tickets into pull requests, at first only for changes that preserve behavior.
+4. **Release** watches rollouts to continue or roll back, at first only rolling back on its own.
 
 ---
 
