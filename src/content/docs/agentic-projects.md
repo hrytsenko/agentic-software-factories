@@ -32,6 +32,8 @@ The judgment of an agent about its own work is not enough. Objective feedback co
 1. **Sensors**, such as linters, analyzers, and detectors, inspect the code without running it: they enforce conventions and decisions, and find risky patterns and security issues.
 2. **Tests** run the project and check that a change does not break what worked before, above all its contracts. The agent updates functional tests along with the code, but contract tests are part of the harness, so changing them needs human oversight.
 
+[Semgrep](https://github.com/semgrep/semgrep) is a reference tool for static analysis. Its rules look like the code they match, so teams can write their own conventions and decisions as rules next to ready-made security ones. The same rules run in a pre-commit hook and in pipelines.
+
 ## Lifecycle
 
 Recurring engineering activities, such as implementing a ticket, fixing a failing build, or updating dependencies, follow the same steps every time. Written down once as **workflows**, they give consistent results for every developer and every agent, and together they make up the development lifecycle of the project.
@@ -39,9 +41,13 @@ Recurring engineering activities, such as implementing a ticket, fixing a failin
 1. **Commands** are simple workflows that complete a specific, bounded task, such as creating a pull request.
 2. **Skills** are complex workflows that complete tasks requiring a specific procedure and knowledge, with a clear **definition of done (DoD)** that the agent can check.
 
+[OpenSpec](https://github.com/Fission-AI/OpenSpec) is a reference tool that makes SDD part of the project lifecycle. It installs skills for each step of a change, from proposal to implementation to archive, and teams can configure them to fit their own process.
+
 ## Ecosystem
 
 Engineering work does not end at the source code: it is also tracked and reviewed in surrounding systems. An agent accesses these systems through CLIs or MCP servers, on behalf of the engineer who uses it. Even so, access follows least privilege, which makes the later move to pipelines easier.
 
 1. **Code hosting** gives access to pull requests, review comments, and pipeline results.
 2. **Issue tracking** gives access to tickets and requirements, and lets the agent update status and report progress.
+
+[GitHub CLI](https://github.com/cli/cli) is a reference tool for both code hosting and issue tracking, when a team tracks its work in GitHub. It covers pull requests, pipeline runs, issues, and projects, and works with fine-grained tokens, so the agent gets only the access it needs.
