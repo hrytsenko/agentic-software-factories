@@ -18,21 +18,21 @@ An **agentic pipeline** is the next layer of harness, which takes over this work
 
 In interactive development, a developer chooses the agent and the machine it runs on. In a pipeline, both are decided in advance and written down as definitions. These definitions go into registries as specifications, images, or executables, where they are reviewed, approved, and versioned before use.
 
-1. **Agent definitions** describe what runs: a generic coding agent or a custom one built for a specific task, with its model, capabilities, and permissions.
-2. **Environment definitions** describe where the agent runs: the local tools and versions that the project needs, so that every run starts from the same environment that developers use.
+1. **Agent definitions** describe what runs: a generic coding agent or a custom one built for a specific task, with its model, capabilities, and permissions. A new version, such as one with a newer model, passes evaluation before approval, since the trust that a task has earned holds only for the definition it was earned with.
+2. **Environment definitions** describe where the agent works: the local tools and versions that the project needs, so that every run starts from the same environment that developers use.
 
 ## Runtime
 
 In interactive development, a developer is responsible for risky actions. In a pipeline, the agent acts on its own, so the runtime contains whatever the agent does, and a mistake stays inside one run.
 
-1. **Execution sandboxes** start each run from its environment definition, separate it from the host and the network, and let traffic out only through gateways. Inside, they install only the local tools that the run needs and run them in nested sandboxes, so that the tools cannot reach the agent itself.
+1. **Execution sandboxes** start each run from its environment definition, separate it from the host and the network, and let traffic out only through gateways. Inside, they install only the local tools that the run needs and isolate them from the agent, so that the tools cannot reach the agent itself.
 2. **Isolated workspaces** give each run its own copy of the repository, such as a fresh clone or a worktree, on its own branch, so that runs do not share files or see each other's changes.
 
 ## Access
 
 When an agent accesses external systems, it brings risks of prompt injection, data exposure, and credential leaks. To manage these risks, each agent runs with its own short-lived identity and has no other credentials within reach.
 
-1. **Access gateways** control outbound requests and let through only approved destinations, including models, MCP servers, and API endpoints. They also screen this traffic in both directions and set guardrails on it.
+1. **Access gateways** control outbound requests and let through only approved destinations, including models, MCP servers, and API endpoints. They also screen this traffic in both directions and set guardrails on it, such as budgets per run and per workflow.
 2. **Credential vaults** store the credentials for external systems and release them to gateways in exchange for the agent's identity, so that the agent never holds a secret.
 
 ## State

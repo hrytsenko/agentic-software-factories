@@ -7,7 +7,7 @@ An agentic pipeline runs an agent definition against a workspace to complete a t
 
 **Triggers** start tasks on events, such as an opened pull request, a labeled ticket, or an alert, and on schedules. They come from DevSecOps pipelines, but their input now goes straight into the prompt, so a trigger also decides how far its run is trusted: a pull request from a fork or a ticket from an outside reporter never starts a run that can write to the repository. **Outcomes** are what tasks produce: pull requests, tickets, and reports attached to tickets or pull requests, such as comments and checks.
 
-Each task relies on both levels of the factory: the project defines how the task is done, and the pipeline defines what the agent may do. Agents take on one kind of task at a time, from safe to sophisticated, and each task adds something over the one before it.
+Each task relies on both levels of the factory: the project defines how the task is done, and the pipeline defines what the agent may do. Agents take on one kind of task at a time, from safe to sophisticated: they report before they change code, and change code before they change production. Each task adds something over the one before it.
 
 Each task matures as traces and evaluation build trust in the agent. Traces show how the agent decides, and evaluation checks its decisions against known results, such as past decisions of people, before the agent gets more authority.
 
@@ -31,7 +31,7 @@ Once the task matures, the agent also opens a ticket for the fix, which starts i
 
 ## Maintenance
 
-A pull request from a tool, such as a dependency update bot, triggers **maintenance**, and the agent completes it: it adapts the code to breaking changes and fixes failing checks. It never changes context, sensors, or tests, so that it fixes the code instead of the rules that the code is checked against. The pull request then goes through the usual review.
+A pull request from a tool, such as a dependency update bot, triggers **maintenance**, and the agent completes it: it adapts the code to breaking changes and fixes failing checks. It never changes context, sensors, or tests, so that it fixes the code instead of the rules that the code is checked against. When an update needs such changes, the agent leaves the pull request to a person. The pull request then goes through the usual review.
 
 Maintenance adds stability changes. Project feedback decides when a change is correct, and the pipeline runs the build in an isolated workspace inside an execution sandbox, with packages fetched through a gateway. Its risk is low: the tool has already decided what to change, so the scope is narrow.
 
@@ -39,7 +39,7 @@ Maintenance adds stability changes. Project feedback decides when a change is co
 
 A ticket triggers **implementation**, and the agent delivers a pull request that adds new functionality or changes what exists. The pull request then goes through the usual review.
 
-Implementation adds functionality changes, so the result depends on all four pillars of the project. Session stores keep the run, so that when reviewers leave comments, the agent resumes and addresses them, instead of starting over. Its risk is autonomy: the agent decides what to change, including the harness of the project, such as linter rules, and changes to the harness always need human oversight.
+Implementation adds functionality changes, so the result depends on all four pillars of the project. Session stores keep the run, so that when reviewers leave comments, the agent resumes and addresses them, instead of starting over. If review keeps sending the pull request back, a person takes over after a set number of rounds. Its risk is autonomy: the agent decides what to change, including the harness of the project, such as linter rules, and changes to the harness always need human oversight.
 
 ## Release
 

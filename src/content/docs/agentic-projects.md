@@ -25,10 +25,10 @@ An agent knows about the project only what it can read. Knowledge outside its re
 
 ## Feedback
 
-The judgment of an agent about its own work is not enough. Objective feedback comes from tools that decide whether a change is correct, so that the agent can find and fix its mistakes before it hands off results to people or other agents. These tools run locally, through build scripts and git hooks, and in DevSecOps pipelines, so that people and agents work under the same controls.
+The judgment of an agent about its own work is not enough. Objective feedback comes from tools that decide whether a change is correct, so that the agent can find and fix its mistakes before it hands off results to people or other agents. These tools run locally, through build scripts and git hooks, and in DevSecOps pipelines, so that people and agents work under the same controls. An agent runs these tools after every change and trusts every failure, so they are fast and deterministic: a flaky check sends it after mistakes it did not make.
 
 1. **Sensors**, such as linters, analyzers, and detectors, inspect the code without running it: they enforce conventions and decisions, and find risky patterns and security issues.
-2. **Tests** run the project and check that a change does not break what worked before, above all its contracts. The agent updates functional tests along with the code, but contract tests are part of the harness, so changing them needs human oversight.
+2. **Tests** run the project and check that a change does not break what worked before, above all its contracts. The agent updates functional tests along with the code, and sensors flag tests that it skips or deletes, since that is the easiest way to make a failing check pass. Contract tests are part of the harness, so changing them needs human oversight.
 
 [Semgrep](https://github.com/semgrep/semgrep) is a reference tool for static analysis. Its rules look like the code they match, so teams can write their own conventions and decisions as rules next to ready-made security ones. The same rules run in a pre-commit hook and in pipelines.
 
