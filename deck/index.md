@@ -79,7 +79,7 @@ A mature task hands its outcome to the next one. When all tasks mature, agents c
 
 Agentic practices run through all levels and decide how knowledge and responsibility are shared. They are not a step on the adoption path: they start with the first agentic project and continue as long as the factory runs.
 
-- **Self-sufficient projects**: within a team, keep instructions, skills, hooks, and other means in the project, not in personal agent setups.
+- **Self-sufficient projects**: within a team, keep instructions, skills, hooks, and the rest of the harness in the project, not in personal agent setups.
 - **Shared templates**: across the organization, start new projects from agentic templates and use these templates as the baseline for existing projects.
 - **Human oversight**: between people and agents, identify changes with significant consequences from day one and keep their approval with people through a `CODEOWNERS` file.
 
@@ -90,5 +90,5 @@ Agentic practices run through all levels and decide how knowledge and responsibi
 - **DevSecOps as a prerequisite**: agentic software factories build on DevSecOps software factories, so that people and agents work under the same controls.
 - **Projects, then pipelines**: start with agentic projects, then move to agentic pipelines, which execute the workflows that the projects provide.
 - **Mature tasks over time**: agents take on one kind of task at a time, from review to release, until they close the full cycle of software development.
-- **Common ground**: people and agents share the same means, in the project within a team and through shared templates across the organization.
+- **Common ground**: people and agents share the same instructions, skills, and hooks, in the project within a team and through shared templates across the organization.
 - **Human oversight**: people keep the approval of changes with significant consequences, however far agents mature.

@@ -9,9 +9,9 @@ An agentic pipeline runs an agent definition against a workspace to complete a t
 
 Each task relies on both levels of the factory: the project defines how the task is done, and the pipeline defines what the agent may do. Agents take on one kind of task at a time, from safe to sophisticated: they report before they change code, and change code before they change production. Each task adds something over the one before it.
 
-Each task matures as traces and evaluation build trust in the agent. Traces show how the agent decides, and evaluation checks its decisions against known results, such as past decisions of people, before the agent gets more authority.
+Each task matures as **traces** and **evaluation** build trust in the agent. Traces show how the agent decides, and evaluation checks its decisions against known results, such as past decisions of people, before the agent gets more authority.
 
-A mature task hands its outcome to the next one: an investigation opens a change ticket, implementation turns it into a pull request, review approves it, release rolls it out, and a rollback opens a bug ticket for a new investigation. When all tasks mature, agents close the full cycle of software development, and people oversee the cycle instead of each step.
+A mature task hands its outcome to the next one: an investigation opens a change ticket, implementation turns it into a pull request, review approves it, release rolls it out, and a rollback opens a bug ticket for a new investigation. When all tasks mature, agents close the **full cycle** of software development, and people oversee the cycle instead of each step.
 
 ![The full cycle of agentic tasks: review approves a pull request, a promotion triggers a release, a rollback opens a bug ticket for investigation, investigation opens a change ticket for implementation, and implementation opens a pull request for a new review.](../../assets/diagrams/agentic-tasks.svg)
 

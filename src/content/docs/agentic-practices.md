@@ -9,7 +9,7 @@ Practices are not a step on the adoption path. They start with the first agentic
 
 ## Self-sufficient projects
 
-Most means can be set up either in an agent or in the project. Agent memory, personal instructions, installed skills, agent hooks, and personal MCP servers differ between developers and agents, so the same task gives different results. Keep all means in the project instead, so that the move from interactive development to unattended runs loses nothing.
+Most of the harness can be set up either in an agent or in the project. Agent memory, personal instructions, installed skills, agent hooks, and personal MCP servers differ between developers and agents, so the same task gives different results. Keep it in the project instead, so that the move from interactive development to unattended runs loses nothing.
 
 This keeps the project self-sufficient: whoever clones it, person or agent, gets everything needed to work on it. With all four pillars in place, the project is ready for unattended runs, which start a fresh agent in a clean environment where only the repository comes along.
 
