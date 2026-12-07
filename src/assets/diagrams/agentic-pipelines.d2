@@ -1,0 +1,77 @@
+# An agentic pipeline: its four pillars around a run.
+
+vars: {
+  d2-config: {
+    theme: 0
+    pad: 24
+  }
+}
+
+grid-rows: 2
+grid-columns: 3
+horizontal-gap: 48
+vertical-gap: 48
+
+classes: {
+  pillar: {
+    grid-columns: 1
+    grid-gap: 16
+    style: {
+      fill: "#ffffff"
+      stroke: "#3447b3"
+      font-color: "#3447b3"
+      font-size: 22
+      border-radius: 8
+    }
+  }
+  means: {
+    style: {
+      font-color: "#1f2a6b"
+      font-size: 20
+    }
+  }
+  spacer: {
+    label: ""
+    style.opacity: 0
+  }
+}
+
+registry: Registry {
+  class: pillar
+  means: |md
+    - Agent definitions
+    - Environment definitions
+  | {class: means}
+}
+
+runtime: Runtime {
+  class: pillar
+  means: |md
+    - Sandboxes
+    - Workspaces
+  | {class: means}
+}
+
+access: Access {
+  class: pillar
+  means: |md
+    - Gateways
+    - Vaults
+  | {class: means}
+}
+
+# Keeps the cell under the registry empty, so that state sits under runtime, which keeps and resumes runs there.
+spacer: {class: spacer}
+
+state: State {
+  class: pillar
+  means: |md
+    - Traces
+    - Sessions
+    - Memory
+  | {class: means}
+}
+
+registry -> runtime
+runtime -> access
+runtime <-> state

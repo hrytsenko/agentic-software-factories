@@ -16,6 +16,10 @@ An **agentic project** is the next layer of harness. It is sufficiently self-des
 
 Each pillar is built from **means**, such as instruction files, tests, or skills, which the sections below describe.
 
+In a task, the pillars work in sequence: context tells the agent what to consider, lifecycle how to produce an outcome, feedback how to verify it, and ecosystem how to share it. When feedback finds a mistake, the agent returns to the workflow and fixes it before it shares the outcome.
+
+![An agentic project in a task: context, from instruction files and reference documents, leads to lifecycle, from commands and skills, which loops with feedback, from sensors and tests, until the outcome goes to ecosystem, from code hosting and issue tracking.](../../assets/diagrams/agentic-projects.svg)
+
 ## Context
 
 An agent knows about the project only what it can read. Knowledge outside its reach does not exist for it. Context is maintained as code: it goes through review and is updated in the same change that makes it stale. Stale context is worse than none, because agents continue to follow it.

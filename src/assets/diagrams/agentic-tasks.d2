@@ -1,0 +1,53 @@
+# The full cycle of agentic tasks: tasks hand their outcomes to each other through DevSecOps controls.
+
+vars: {
+  d2-config: {
+    theme: 0
+    pad: 24
+  }
+}
+
+grid-rows: 2
+grid-columns: 4
+horizontal-gap: 56
+vertical-gap: 56
+
+classes: {
+  task: {
+    width: 180
+    height: 64
+    style: {
+      fill: "#ffffff"
+      stroke: "#3447b3"
+      font-color: "#3447b3"
+      font-size: 22
+      bold: false
+      border-radius: 8
+    }
+  }
+  control: {
+    width: 180
+    height: 64
+    style: {
+      fill: "#ffffff"
+      stroke: "#3447b3"
+      stroke-dash: 2
+      font-color: "#1f2a6b"
+      font-size: 20
+      bold: false
+      border-radius: 8
+    }
+  }
+}
+
+# The grid fills row by row, so the second row lists the cycle right to left.
+review: Review {class: task}
+promotion: Promotion {class: control}
+release: Release {class: task}
+bug-ticket: Bug ticket {class: control}
+pull-request: Pull request {class: control}
+implementation: Implementation {class: task}
+change-ticket: Change ticket {class: control}
+investigation: Investigation {class: task}
+
+review -> promotion -> release -> bug-ticket -> investigation -> change-ticket -> implementation -> pull-request -> review

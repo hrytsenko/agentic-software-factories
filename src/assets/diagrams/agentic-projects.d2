@@ -1,0 +1,76 @@
+# An agentic project: its four pillars in the order they work in a task, with feedback looping back to lifecycle.
+
+vars: {
+  d2-config: {
+    theme: 0
+    pad: 24
+  }
+}
+
+grid-rows: 2
+grid-columns: 3
+horizontal-gap: 48
+vertical-gap: 48
+
+classes: {
+  pillar: {
+    grid-columns: 1
+    grid-gap: 16
+    style: {
+      fill: "#ffffff"
+      stroke: "#3447b3"
+      font-color: "#3447b3"
+      font-size: 22
+      border-radius: 8
+    }
+  }
+  means: {
+    style: {
+      font-color: "#1f2a6b"
+      font-size: 20
+    }
+  }
+  spacer: {
+    label: ""
+    style.opacity: 0
+  }
+}
+
+context: Context {
+  class: pillar
+  means: |md
+    - Instruction files
+    - Reference documents
+  | {class: means}
+}
+
+lifecycle: Lifecycle {
+  class: pillar
+  means: |md
+    - Commands
+    - Skills
+  | {class: means}
+}
+
+feedback: Feedback {
+  class: pillar
+  means: |md
+    - Sensors
+    - Tests
+  | {class: means}
+}
+
+# Keeps the cell under context empty, so that ecosystem sits under lifecycle, which hands the outcome to it.
+spacer: {class: spacer}
+
+ecosystem: Ecosystem {
+  class: pillar
+  means: |md
+    - Code hosting
+    - Issue tracking
+  | {class: means}
+}
+
+context -> lifecycle
+lifecycle <-> feedback
+lifecycle -> ecosystem
