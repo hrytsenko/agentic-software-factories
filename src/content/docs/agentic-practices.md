@@ -7,7 +7,7 @@ Projects, pipelines, and tasks each have their own structure, but some practices
 
 Practices are not a step on the adoption path. They start with the first agentic project and continue as long as the factory runs.
 
-## Project over agent
+## Self-sufficient projects
 
 Most means can be set up either in an agent or in the project. Agent memory, personal instructions, installed skills, agent hooks, and personal MCP servers differ between developers and agents, so the same task gives different results. Keep all means in the project instead, so that the move from interactive development to unattended runs loses nothing.
 
