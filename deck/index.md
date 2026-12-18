@@ -41,7 +41,7 @@ Context tells the agent what to consider, lifecycle how to produce an outcome, f
 
 A coding agent and an agentic project make unattended runs possible, but someone still has to choose the agent and its environment, start each run, give it access, and keep its results. An **agentic pipeline** is the next layer of harness, which takes over this work.
 
-- **Registry** defines what runs and where, from approved, versioned definitions. Built from agent and environment definitions.
+- **Registry** defines what runs and where, from approved, versioned artifacts. Built from agent definitions and agent runners.
 - **Runtime** runs each agent in its own sandbox. Built from sandboxes and workspaces.
 - **Access** gives agents access to the outside world. Built from gateways and vaults.
 - **State** keeps the history, progress, and lessons of runs beyond a single process. Built from traces, sessions, and memory.
@@ -52,7 +52,7 @@ A coding agent and an agentic project make unattended runs possible, but someone
 
 The registry provides the approved agent and its environment, runtime runs the agent in isolation, access connects it to the outside world, and state makes the run traceable and durable.
 
-![h:400 An agentic pipeline: the registry provides agent and environment definitions, runtime provides a sandbox and a workspace, access provides a gateway and a vault, and state keeps traces, sessions, and memory.](../src/assets/diagrams/agentic-pipelines.svg)
+![h:400 An agentic pipeline: the registry provides agent definitions and agent runners, runtime provides a sandbox and a workspace, access provides a gateway and a vault, and state keeps traces, sessions, and memory.](../src/assets/diagrams/agentic-pipelines.svg)
 
 ---
 

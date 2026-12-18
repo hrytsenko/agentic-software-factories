@@ -3,7 +3,7 @@ title: Agentic tasks
 description: What agentic tasks are and in what order to adopt them.
 ---
 
-An agentic pipeline runs an agent definition against a workspace to complete a task. An **agentic task** is a kind of engineering work that agents complete this way: a trigger starts it, a project workflow completes it, and its outcome ends at a control that the DevSecOps software factory already has. These controls provide human oversight and apply to people and agents alike.
+An agentic pipeline runs an agent definition in an agent runner against a workspace to complete a task. An **agentic task** is a kind of engineering work that agents complete this way: a trigger starts it, a project workflow completes it, and its outcome ends at a control that the DevSecOps software factory already has. These controls provide human oversight and apply to people and agents alike.
 
 **Triggers** start tasks on events, such as an opened pull request, a bug or change ticket, or a promotion, and tickets are opened by people, tools, alerts, or schedules. Triggers come from DevSecOps pipelines, but their input now goes straight into the prompt, so a trigger also decides how far its run is trusted: a pull request from a fork or a ticket from an outside reporter never starts a run that can write to the repository. **Outcomes** are what tasks produce, and they end at the same places that triggers start from: a task opens a pull request or a ticket, attaches a report to one, such as a comment or a check, or continues or rolls back a promotion.
 
